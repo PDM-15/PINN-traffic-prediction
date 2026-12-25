@@ -1,0 +1,43 @@
+RESULTS ON THE TEST SET (seed 0) - models found: persistence, xgboost
+======================================================================
+MAE = mean absolute error. Density in veh/mile, flow in veh per 5 min. Lower is better.
+
+1. All sensors - MAE by forecast horizon
+horizon              15min  30min  60min    avg
+target  model                                  
+density persistence   5.94   7.67  11.04   7.92
+        xgboost       4.79   5.70   6.90   5.66
+flow    persistence  24.93  30.30  42.36  31.57
+        xgboost      19.34  21.30  24.70  21.46
+
+2. Reliable sensors only - MAE
+horizon              15min  30min  60min    avg
+target  model                                  
+density persistence   5.91   7.64  11.04   7.91
+        xgboost       4.76   5.65   6.84   5.61
+flow    persistence  25.02  30.47  42.73  31.76
+        xgboost      19.35  21.32  24.72  21.48
+
+3. Congested moments only (observed speed < 40 mph) - MAE
+horizon              15min  30min  60min    avg
+target  model                                  
+density persistence  28.51  38.19  52.34  38.16
+        xgboost      26.02  36.96  50.51  36.39
+flow    persistence  43.30  48.35  56.48  48.45
+        xgboost      36.12  39.73  44.49  39.50
+
+4. Hour-average MAE / RMSE / MAPE, all sensors
+ target       model   MAE  RMSE  MAPE_%
+density persistence  7.92 16.68    19.7
+density     xgboost  5.66 12.97    12.8
+   flow persistence 31.57 48.29    19.1
+   flow     xgboost 21.46 33.95    12.4
+
+5. Physical consistency (conservation residual in vehicles per 5 min per road segment;
+   the 'real data (floor)' row is the same residual computed on the true values)
+model                                     persistence  xgboost
+conservation residual, predictions             38.406   27.709
+conservation residual, real data (floor)       34.501   34.501
+distance from FD (fraction of capacity)         0.029    0.032
+% negative flow or density                      0.000    0.121
+% density above jam density                     0.019    0.014

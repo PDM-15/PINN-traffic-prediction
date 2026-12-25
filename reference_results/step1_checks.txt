@@ -1,0 +1,33 @@
+STEP 1 - DATA AND PHYSICS CHECKS (PEMS04)
+============================================================
+
+1. Data size
+   Time steps (5 min)           : 16992  (= 59 days)
+   Sensors                      : 307
+   Missing readings (flow = 0)  : 1.59 %
+   Split (time steps)           : train 10195, val 3398, test 3399
+   1-hour-in/1-hour-out windows : train 10172, val 3375, test 3376
+
+2. Density estimate: q/v versus occupancy-based (test period)
+   Correlation                  : 0.9475   (close to 1 = the two estimates agree)
+   Median relative difference   : 5.5 %
+   Estimated lanes per sensor   : 5% 1.8, median 3.65, 95% 5.61
+
+3. Vehicle conservation on the REAL test data (residual in vehicles per 5 min per segment)
+   Without ramp term            : 90.95
+   With ramp profile            : 34.4   (62.2 % lower)
+   Same with 'cost' in feet     : 90.95 -> 34.4   (same result = the unit does not matter)
+   The remaining residual is the realistic 'floor' a model can be compared with.
+
+4. Fundamental diagrams (fitted on training data)
+   Free-flow speed (mph)        : 5% 63.2, median 67.3, 95% 69.6
+   Wave speed (mph)             : min 5.3, median 13.2, max 29.6
+   Sensors with their own w     : 178 of 307
+   Jam density (veh/mile)       : 5% 186.5, median 461.5, max 1281.0
+   Test data distance from FD   : 3.0 % of capacity
+
+5. Graph and data quality
+   Sensors with no upstream neighbour   : 25
+   Sensors with no downstream neighbour : 26
+   Copied road segments (identical data): 10
+   Unreliable sensors (24)              : 31, 53, 60, 70, 79, 86, 98, 101, 108, 113, 128, 130, 131, 137, 156, 159, 204, 205, 208, 226, 247, 257, 266, 297

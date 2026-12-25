@@ -1,0 +1,131 @@
+RESULTS ON THE TEST SET (seed 0) - models found: persistence, xgboost, lstm, graph_e100, lstm_e100, pinn_c0.01_f0.01_wu3_e100, pinn_c0.03_f0.03_wu3_e100, pinn_c0.03_f0_wu3_e100, pinn_c0.1_f0.1, pinn_c0.1_f0.1_wu3_e100, pinn_graph_c0.01_f0.01_wu3_e100, pinn_learned_c0.01_f0.01_wu3_e100, pinn_struct_c0.01_f0.01_wu3_e100
+======================================================================
+MAE = mean absolute error. Density in veh/mile, flow in veh per 5 min. Lower is better.
+
+1. All sensors - MAE by forecast horizon
+horizon                                    15min  30min  60min    avg
+target  model                                                        
+density persistence                         5.94   7.67  11.04   7.92
+        xgboost                             4.79   5.70   6.91   5.66
+        lstm                                4.78   5.63   6.81   5.60
+        graph_e100                          4.37   4.96   5.57   4.87
+        lstm_e100                           4.75   5.57   6.72   5.54
+        pinn_c0.01_f0.01_wu3_e100           4.75   5.57   6.71   5.54
+        pinn_c0.03_f0.03_wu3_e100           4.78   5.62   6.81   5.59
+        pinn_c0.03_f0_wu3_e100              4.78   5.62   6.81   5.60
+        pinn_c0.1_f0.1                      4.85   5.71   6.90   5.68
+        pinn_c0.1_f0.1_wu3_e100             4.84   5.69   6.88   5.66
+        pinn_graph_c0.01_f0.01_wu3_e100     4.39   4.98   5.61   4.89
+        pinn_learned_c0.01_f0.01_wu3_e100   4.75   5.56   6.70   5.53
+        pinn_struct_c0.01_f0.01_wu3_e100    6.13   6.61   7.39   6.62
+flow    persistence                        24.93  30.30  42.36  31.57
+        xgboost                            19.33  21.27  24.77  21.46
+        lstm                               19.51  21.30  24.87  21.49
+        graph_e100                         17.56  18.40  19.86  18.41
+        lstm_e100                          19.39  21.10  24.52  21.28
+        pinn_c0.01_f0.01_wu3_e100          19.40  21.08  24.43  21.25
+        pinn_c0.03_f0.03_wu3_e100          19.64  21.38  24.78  21.54
+        pinn_c0.03_f0_wu3_e100             19.66  21.40  24.83  21.57
+        pinn_c0.1_f0.1                     20.34  22.06  25.43  22.18
+        pinn_c0.1_f0.1_wu3_e100            20.22  21.93  25.34  22.07
+        pinn_graph_c0.01_f0.01_wu3_e100    17.77  18.59  20.03  18.58
+        pinn_learned_c0.01_f0.01_wu3_e100  19.38  21.06  24.42  21.24
+        pinn_struct_c0.01_f0.01_wu3_e100   25.37  25.79  27.43  26.02
+
+2. Reliable sensors only - MAE
+horizon                                    15min  30min  60min    avg
+target  model                                                        
+density persistence                         5.91   7.64  11.04   7.91
+        xgboost                             4.76   5.65   6.85   5.61
+        lstm                                4.75   5.58   6.73   5.54
+        graph_e100                          4.31   4.88   5.47   4.79
+        lstm_e100                           4.72   5.52   6.65   5.49
+        pinn_c0.01_f0.01_wu3_e100           4.71   5.51   6.64   5.48
+        pinn_c0.03_f0.03_wu3_e100           4.74   5.56   6.73   5.54
+        pinn_c0.03_f0_wu3_e100              4.74   5.57   6.74   5.54
+        pinn_c0.1_f0.1                      4.79   5.64   6.81   5.61
+        pinn_c0.1_f0.1_wu3_e100             4.79   5.62   6.79   5.59
+        pinn_graph_c0.01_f0.01_wu3_e100     4.33   4.89   5.49   4.80
+        pinn_learned_c0.01_f0.01_wu3_e100   4.71   5.51   6.63   5.48
+        pinn_struct_c0.01_f0.01_wu3_e100    6.06   6.53   7.29   6.54
+flow    persistence                        25.02  30.47  42.73  31.76
+        xgboost                            19.35  21.29  24.78  21.47
+        lstm                               19.52  21.30  24.84  21.48
+        graph_e100                         17.46  18.27  19.69  18.27
+        lstm_e100                          19.39  21.09  24.47  21.26
+        pinn_c0.01_f0.01_wu3_e100          19.40  21.07  24.40  21.24
+        pinn_c0.03_f0.03_wu3_e100          19.60  21.34  24.71  21.49
+        pinn_c0.03_f0_wu3_e100             19.62  21.36  24.76  21.51
+        pinn_c0.1_f0.1                     20.20  21.90  25.26  22.03
+        pinn_c0.1_f0.1_wu3_e100            20.11  21.82  25.19  21.95
+        pinn_graph_c0.01_f0.01_wu3_e100    17.63  18.42  19.80  18.40
+        pinn_learned_c0.01_f0.01_wu3_e100  19.39  21.05  24.39  21.22
+        pinn_struct_c0.01_f0.01_wu3_e100   25.29  25.70  27.31  25.93
+
+3. Congested moments only (observed speed < 40 mph) - MAE
+horizon                                    15min  30min  60min    avg
+target  model                                                        
+density persistence                        28.51  38.19  52.34  38.16
+        xgboost                            25.94  36.89  50.52  36.38
+        lstm                               26.27  37.58  50.63  36.90
+        graph_e100                         25.58  34.44  42.10  32.94
+        lstm_e100                          26.36  36.84  48.78  36.08
+        pinn_c0.01_f0.01_wu3_e100          26.40  36.84  48.72  36.03
+        pinn_c0.03_f0.03_wu3_e100          26.31  36.97  49.35  36.25
+        pinn_c0.03_f0_wu3_e100             26.31  36.96  49.48  36.30
+        pinn_c0.1_f0.1                     26.21  37.00  49.44  36.37
+        pinn_c0.1_f0.1_wu3_e100            26.64  37.59  50.16  36.88
+        pinn_graph_c0.01_f0.01_wu3_e100    25.78  34.88  42.88  33.36
+        pinn_learned_c0.01_f0.01_wu3_e100  26.35  36.68  48.65  35.93
+        pinn_struct_c0.01_f0.01_wu3_e100   30.68  39.05  49.89  38.87
+flow    persistence                        43.30  48.35  56.48  48.45
+        xgboost                            36.14  39.67  44.43  39.50
+        lstm                               37.00  40.28  45.52  40.33
+        graph_e100                         35.18  37.44  40.37  37.18
+        lstm_e100                          36.68  39.95  45.23  40.00
+        pinn_c0.01_f0.01_wu3_e100          36.72  39.89  45.16  39.99
+        pinn_c0.03_f0.03_wu3_e100          37.00  40.01  45.03  40.14
+        pinn_c0.03_f0_wu3_e100             36.93  39.96  44.89  40.05
+        pinn_c0.1_f0.1                     38.93  41.24  45.10  41.26
+        pinn_c0.1_f0.1_wu3_e100            38.84  41.52  45.77  41.49
+        pinn_graph_c0.01_f0.01_wu3_e100    35.83  38.02  40.92  37.79
+        pinn_learned_c0.01_f0.01_wu3_e100  36.76  39.91  45.13  39.98
+        pinn_struct_c0.01_f0.01_wu3_e100   44.49  45.61  48.68  46.07
+
+4. Hour-average MAE / RMSE / MAPE, all sensors
+ target                             model   MAE  RMSE  MAPE_%
+density                       persistence  7.92 16.68    19.7
+density                           xgboost  5.66 12.96    12.8
+density                              lstm  5.60 12.90    12.7
+density                        graph_e100  4.87 11.74    10.8
+density                         lstm_e100  5.54 12.80    12.6
+density         pinn_c0.01_f0.01_wu3_e100  5.54 12.80    12.6
+density         pinn_c0.03_f0.03_wu3_e100  5.59 12.86    12.7
+density            pinn_c0.03_f0_wu3_e100  5.60 12.87    12.7
+density                    pinn_c0.1_f0.1  5.68 12.96    12.9
+density           pinn_c0.1_f0.1_wu3_e100  5.66 12.97    12.8
+density   pinn_graph_c0.01_f0.01_wu3_e100  4.89 11.73    10.8
+density pinn_learned_c0.01_f0.01_wu3_e100  5.53 12.77    12.6
+density  pinn_struct_c0.01_f0.01_wu3_e100  6.62 14.00    15.4
+   flow                       persistence 31.57 48.29    19.1
+   flow                           xgboost 21.46 33.94    12.4
+   flow                              lstm 21.49 33.77    12.5
+   flow                        graph_e100 18.41 29.94    10.5
+   flow                         lstm_e100 21.28 33.53    12.3
+   flow         pinn_c0.01_f0.01_wu3_e100 21.25 33.43    12.3
+   flow         pinn_c0.03_f0.03_wu3_e100 21.54 33.76    12.5
+   flow            pinn_c0.03_f0_wu3_e100 21.57 33.79    12.5
+   flow                    pinn_c0.1_f0.1 22.18 34.66    12.7
+   flow           pinn_c0.1_f0.1_wu3_e100 22.07 34.42    12.8
+   flow   pinn_graph_c0.01_f0.01_wu3_e100 18.58 30.22    10.6
+   flow pinn_learned_c0.01_f0.01_wu3_e100 21.24 33.43    12.3
+   flow  pinn_struct_c0.01_f0.01_wu3_e100 26.02 40.65    14.8
+
+5. Physical consistency (conservation residual in vehicles per 5 min per road segment;
+   the 'real data (floor)' row is the same residual computed on the true values)
+model                                     persistence  xgboost   lstm  graph_e100  lstm_e100  pinn_c0.01_f0.01_wu3_e100  pinn_c0.03_f0.03_wu3_e100  pinn_c0.03_f0_wu3_e100  pinn_c0.1_f0.1  pinn_c0.1_f0.1_wu3_e100  pinn_graph_c0.01_f0.01_wu3_e100  pinn_learned_c0.01_f0.01_wu3_e100  pinn_struct_c0.01_f0.01_wu3_e100
+conservation residual, predictions             38.406   27.707 27.230      19.946     27.125                     26.030                     25.114                  25.093          23.070                   23.270                           17.493                             26.464                            27.207
+conservation residual, real data (floor)       34.501   34.501 34.501      34.501     34.501                     34.501                     34.501                  34.501          34.501                   34.501                           34.501                             34.501                            34.501
+distance from FD (fraction of capacity)         0.029    0.032  0.028       0.027      0.028                      0.028                      0.028                   0.030           0.027                    0.026                            0.027                              0.028                             0.031
+% negative flow or density                      0.000    0.116  0.003       0.173      0.007                      0.003                      0.018                   0.020           0.077                    0.062                            0.169                              0.006                             0.000
+% density above jam density                     0.019    0.014  0.011       0.012      0.012                      0.011                      0.011                   0.013           0.014                    0.010                            0.013                              0.012                             0.000

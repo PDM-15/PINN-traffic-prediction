@@ -1,0 +1,2 @@
+model,"learned law: conservation residual, predictions","learned law: conservation residual, real data","learned law: distance from FD, predictions","learned law: distance from FD, real data"
+pinn_learned_c0.01_f0.01_wu3_e100,24.874517729978276,33.459682962600326,0.020948374643921852,0.024200282585405422

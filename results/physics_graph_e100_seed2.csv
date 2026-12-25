@@ -1,0 +1,2 @@
+model,"conservation residual, predictions","conservation residual, real data (floor)",distance from FD (fraction of capacity),% negative flow or density,% density above jam density
+graph_e100,19.831,34.501,0.027,0.201,0.013

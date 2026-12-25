@@ -1,0 +1,9 @@
+# Python 3.10 or newer
+numpy>=1.26
+pandas>=2.0
+xgboost>=2.0            # step 3; for GPU use, install the CUDA build (pip install xgboost works on most Linux/Windows setups)
+ydata-profiling>=4.6    # step 2 only
+setuptools<81           # ydata-profiling still imports pkg_resources, which newer setuptools removed
+torch>=2.1             # steps 4 and 5 (LSTM, PINN); for an NVIDIA GPU use the install command from pytorch.org
+matplotlib>=3.7       # plots in the notebooks
+notebook>=7.0          # to open the .ipynb notebooks (or use VS Code / JupyterLab)

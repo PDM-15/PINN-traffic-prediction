@@ -1,0 +1,17 @@
+# scripts the notebooks don't use
+src/step*.py
+src/lstm_model.py
+src/train_nn.py
+
+# data and large files
+data/*.npz
+data/*.csv
+*.npz
+*.pt
+eda/
+
+# clutter
+notebooks/old/
+venv/
+__pycache__/
+.ipynb_checkpoints/
