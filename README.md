@@ -104,8 +104,7 @@ pip install -r requirements.txt
 
 1. For a GPU, install PyTorch with the command from [pytorch.org](https://pytorch.org).
 2. Create a folder named `data` and put `PEMS04.npz` and `PEMS04.csv` in it.
-3. **Change the folder paths in notebooks 01, 03, 04 and 05.** They contain full paths from the computer they were written on. Replace them with `"../data"`, `"../src"` and `"../results"`. The other notebooks already use these.
-4. Open the notebooks from the `notebooks/` folder and run them in order.
+3. Open the notebooks from the `notebooks/` folder, so that their relative paths work, and run them in order.
 
 Trained models are not included, so the notebooks train them the first time and load them after that. To check the code quickly first, set `QUICK_TEST = True` in a model notebook. More settings are explained in [`notebooks/README.md`](notebooks/README.md).
 

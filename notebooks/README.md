@@ -20,7 +20,6 @@ Run them in this order. Notebook 1 explains the building blocks (data and physic
 1. Create a `data/` folder next to this one and put `PEMS04.npz` and `PEMS04.csv` in it (download link in the [main README](../README.md#data)).
 2. Install the packages: `pip install -r ../requirements.txt` (for the GPU, install PyTorch with the command from pytorch.org).
 3. Open the notebooks from this `notebooks/` folder (Jupyter or VS Code), so that the paths `../data`, `../src` and `../results` work.
-4. In notebooks 01, 03, 04 and 05, replace the full folder paths (`C:\Users\...`) with `"../data"`, `"../src"` and `"../results"`.
 
 ## Settings at the top of the model notebooks
 * `RETRAIN = False` (default): if a trained model or saved predictions already exist in `results/`, they are **loaded**, so you can re-run a notebook without waiting for training. Trained models are not in the repository, so the first run trains them. Set `True` to train again.
