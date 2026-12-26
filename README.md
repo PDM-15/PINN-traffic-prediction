@@ -26,6 +26,20 @@ Test set, average over the next hour. Lower is better. The three neural models a
 - **That gain comes from the new network design, not from the physics.** The same network without physics is equally accurate or slightly better (by at most about 1% in overall error). The design adds sensor, time-of-day and weekday identity and an exchange between neighbouring sensors. These parts were not tested one by one.
 - **The physics makes the predictions more consistent.** The two physics parts (the LWR gate and the physics loss) together lower the conservation residual by a further 13%, in all 3 seeds. They were not tested separately.
 
+### Reproducibility and evaluation
+
+The final neural-network experiments are evaluated using three random seeds. Reported results are presented as mean ± standard deviation to show variation across training runs.
+Persistence and XGBoost baselines are evaluated once.
+All models use the same time-based training, validation and test split to maintain a consistent comparison.
+The evaluation considers both overall prediction performance and performance during congestion, using:
+
+- Density Mean Absolute Error (MAE).
+- Flow Mean Absolute Error (MAE).
+- Conservation residual.
+
+Lower MAE indicates better prediction accuracy, while a lower conservation residual indicates better consistency with the traffic conservation principle.
+The saved notebook outputs and result tables provide the experimental details without requiring readers to execute the notebooks.
+
 ### Earlier experiments
 
 These led to the final model. One seed each, same test set.
