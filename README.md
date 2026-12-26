@@ -122,3 +122,8 @@ Trained models are not included, so the notebooks train them the first time and 
 4. [Baselines explained](docs/04_phase2_explained.md)
 
 These notes were written early in the project, before the final models. Some mention scripts and `.json` files that are not in this repository. The notebooks replace them.
+
+Document the sources behind the work:
+- Lighthill–Whitham–Richards (LWR) traffic-flow model.
+- PEMS04 dataset and its original source.
+- PyTorch and XGBoost.
